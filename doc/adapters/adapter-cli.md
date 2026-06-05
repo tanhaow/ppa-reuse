@@ -12,6 +12,54 @@ python manage.py adapter <subcommand> [options]
 
 ## Available Commands
 
+### `adapter setup` *(recommended for new adapters)*
+
+One-command flow that chains create → validate → assign guidance → optional Solr reindex. Use this instead of running each step manually.
+
+#### Usage
+
+```bash
+# Full guided setup (non-interactive create + validate + guide)
+python manage.py adapter setup my_collection
+
+# With interactive field prompts during create
+python manage.py adapter setup my_collection --interactive
+```
+
+#### Flow
+
+1. If the adapter directory doesn't exist yet, runs `adapter create` (with `--interactive` if flag given)
+2. Runs `adapter validate` — stops with an error message if validation fails
+3. Prints the Admin URL and instructions for assigning the adapter to Collections
+4. Asks whether to run `index --index work` now to rebuild the Solr index
+
+#### Example
+
+```
+============================================================
+Step 1/3: Creating adapter
+============================================================
+✅ Adapter created: /path/to/examples/adapters/my_collection
+
+============================================================
+Step 2/3: Validating adapter
+============================================================
+✅ Adapter loaded: My Collection
+✅ Field map: 4 fields
+
+============================================================
+Step 3/3: Assign and index
+============================================================
+
+Adapter 'my_collection' is ready. Now assign it to Collections in Django Admin:
+  http://localhost:8000/admin/archive/collection/
+  • Edit a Collection → set 'Adapter name' to 'my_collection'
+
+Run 'index --index work' now to reindex Solr? [y/N]:
+```
+
+---
+
 ### `adapter create`
 
 Create a new adapter with interactive prompts or command-line arguments.
@@ -43,6 +91,15 @@ When using `--interactive`, you'll be prompted for:
 2. **Description**: Optional description of the collection
 3. **Field mapping**: Map Solr fields to model paths
 4. **Solr schema**: Define custom Solr fields
+
+**Field name auto-prefixing:** When you enter a custom field name that is not a common base field (`title`, `author`, `pub_date`, `pub_place`, `publisher`) and doesn't already start with the adapter name as a prefix, the wizard automatically prefixes it to avoid conflicts between adapters in a multi-adapter deployment:
+
+```
+Field name (e.g., 'title', 'author', 'ingredients'): ingredients
+  Auto-prefixed to "cookbook_ingredients" to avoid conflicts with other adapters.
+```
+
+Common fields are left unchanged: `title → title`, `author → author`, etc.
 
 #### Example Interactive Session
 
@@ -318,7 +375,17 @@ Usage:
 
 ## Common Workflows
 
-### Creating a New Adapter
+### Creating a New Adapter (recommended)
+
+```bash
+# Single command — create, validate, and get guided through assign + index
+python manage.py adapter setup my_collection
+
+# Or with interactive field prompts
+python manage.py adapter setup my_collection --interactive
+```
+
+### Creating a New Adapter (step by step)
 
 ```bash
 # 1. Create adapter interactively
@@ -327,14 +394,12 @@ python manage.py adapter create my_collection -i
 # 2. Validate configuration
 python manage.py adapter validate my_collection
 
-# 3. Test adapter
-python manage.py adapter test my_collection
+# 3. Assign to a Collection in Django Admin:
+#    http://localhost:8000/admin/archive/collection/
+#    Edit a Collection → set "Adapter name" to "my_collection"
 
-# 4. Configure in settings
-echo "ARCHIVE_ADAPTER = 'my_collection'" >> ppa/settings/local_settings.py
-
-# 5. Restart server
-python manage.py runserver
+# 4. Rebuild Solr index
+python manage.py index --index work
 ```
 
 ### Debugging an Adapter
