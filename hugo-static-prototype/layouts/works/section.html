@@ -1,0 +1,96 @@
+{{ define "head" }}
+<style>
+  .limitation-box { background: #fef9e7; border-left: 4px solid #f39c12; padding: .75rem 1rem; margin: .75rem 0; font-family: sans-serif; font-size: .88rem; }
+  .limitation-box strong { color: #b7770d; }
+  .filter-bar { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; font-family: sans-serif; font-size: .9rem; align-items: center; }
+  .filter-bar span { color: #666; }
+  .filter-bar a { padding: .25rem .65rem; border: 1px solid #aaa; border-radius: 3px; text-decoration: none; color: #333; }
+  .filter-bar a:hover, .filter-bar a.active { background: #1a5276; color: #fff; border-color: #1a5276; }
+  .results-meta { font-family: sans-serif; font-size: .9rem; color: #555; margin-bottom: .75rem; }
+  .work-list { list-style: none; padding: 0; margin: 0; }
+  .work-item { border-bottom: 1px solid #e0e0e0; padding: .85rem 0; }
+  .work-item:last-child { border-bottom: none; }
+  .work-title { font-size: 1.05rem; font-weight: bold; }
+  .work-meta { font-family: sans-serif; font-size: .85rem; color: #555; margin-top: .2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+  .work-desc { font-size: .9rem; color: #444; margin-top: .35rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .pagination { display: flex; gap: .4rem; margin-top: 1.5rem; font-family: sans-serif; flex-wrap: wrap; }
+  .pagination a, .pagination span { padding: .3rem .65rem; border: 1px solid #aaa; border-radius: 3px; text-decoration: none; color: #333; font-size: .9rem; }
+  .pagination .current { background: #1a5276; color: #fff; border-color: #1a5276; }
+  .stars { color: #f39c12; }
+</style>
+{{ end }}
+
+{{ define "main" }}
+{{ $filter := .Params.adapter_filter }}
+{{ $allWorks := where .Site.RegularPages "Section" "works" }}
+{{ $filtered := where $allWorks "Params.adapter" $filter }}
+
+<h1>{{ .Title }}</h1>
+<p style="font-family:sans-serif;font-size:.9rem;color:#555;">{{ len $filtered }} works in this collection.</p>
+
+<div class="limitation-box">
+  <strong>⚠ Static Site Limitation #1b — Pre-generated filter pages:</strong>
+  This page was generated at build time by iterating over all {{ len .Site.RegularPages }} pages
+  and filtering in Go templates. With 15,050 works this takes ~2.5 seconds.
+  At 100,000+ works, build time would scale proportionally.
+  The Django version handles this with a single indexed database query in milliseconds,
+  regardless of collection size.
+</div>
+
+<div class="filter-bar">
+  <span>Filter by adapter:</span>
+  <a href="/works/">All ({{ len $allWorks }})</a>
+  <a href="/works/scifi/" {{ if eq $filter "scifi" }}class="active"{{ end }}>Sci-Fi ({{ len (where $allWorks "Params.adapter" "scifi") }})</a>
+  <a href="/works/cookbook/" {{ if eq $filter "cookbook" }}class="active"{{ end }}>Cookbook ({{ len (where $allWorks "Params.adapter" "cookbook") }})</a>
+</div>
+
+{{ $paginator := .Paginate $filtered }}
+<p class="results-meta">
+  Showing {{ len $paginator.Pages }} of {{ $paginator.TotalNumberOfElements }} works
+  (page {{ $paginator.PageNumber }} of {{ $paginator.TotalPages }})
+</p>
+
+<ul class="work-list">
+  {{ range $paginator.Pages }}
+  <li class="work-item">
+    <div class="work-title">
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <span class="badge badge-{{ .Params.adapter }}">{{ .Params.adapter }}</span>
+    </div>
+    <div class="work-meta">
+      {{ with .Params.author }}<span>{{ . }}</span>{{ end }}
+      {{ with .Params.pub_date }}{{ if gt . 0 }}<span>{{ . }}</span>{{ end }}{{ end }}
+      {{ if eq .Params.adapter "scifi" }}
+        {{ with .Params.rating }}{{ if gt . 0.0 }}
+          <span><span class="stars">★</span> {{ printf "%.2f" . }}</span>
+        {{ end }}{{ end }}
+        {{ with .Params.subgenre }}<span>{{ . }}</span>{{ end }}
+      {{ end }}
+      {{ if eq .Params.adapter "cookbook" }}
+        {{ with .Params.subjects }}{{ if . }}<span>{{ index . 0 }}</span>{{ end }}{{ end }}
+      {{ end }}
+    </div>
+    {{ if eq .Params.adapter "scifi" }}
+      {{ with .Params.description }}
+        <div class="work-desc">{{ . }}</div>
+      {{ end }}
+    {{ end }}
+  </li>
+  {{ end }}
+</ul>
+
+{{ $p := $paginator }}
+{{ if gt $p.TotalPages 1 }}
+<nav class="pagination" aria-label="Pagination">
+  {{ if $p.HasPrev }}<a href="{{ $p.Prev.URL }}">&laquo; Prev</a>{{ end }}
+  {{ range $p.Pagers }}
+    {{ if eq . $p }}
+      <span class="current">{{ .PageNumber }}</span>
+    {{ else if le (math.Abs (sub .PageNumber $p.PageNumber)) 3 }}
+      <a href="{{ .URL }}">{{ .PageNumber }}</a>
+    {{ end }}
+  {{ end }}
+  {{ if $p.HasNext }}<a href="{{ $p.Next.URL }}">Next &raquo;</a>{{ end }}
+</nav>
+{{ end }}
+{{ end }}

@@ -1,0 +1,94 @@
+{{ define "main" }}
+<style>
+  .hero { background: #1a3a5c; color: #fff; padding: 2.5rem 2rem; border-radius: 6px; margin-bottom: 2rem; }
+  .hero h1 { margin: 0 0 .5rem; font-size: 2rem; }
+  .hero p { margin: 0 0 1.25rem; opacity: .85; font-size: 1.05rem; }
+  .hero a { background: #fff; color: #1a3a5c; padding: .5rem 1.25rem; border-radius: 3px; text-decoration: none; font-family: sans-serif; font-weight: bold; }
+  .hero a:hover { background: #d6eaf8; }
+  .stats { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .stat-card { flex: 1; min-width: 160px; border: 1px solid #d5d8dc; border-radius: 4px; padding: 1rem 1.25rem; text-align: center; }
+  .stat-card .number { font-size: 2rem; font-weight: bold; color: #1a5276; }
+  .stat-card .label { font-family: sans-serif; font-size: .85rem; color: #666; margin-top: .25rem; }
+  .limitation-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .limitation-card { background: #fef9e7; border: 1px solid #f39c12; border-radius: 4px; padding: 1rem; }
+  .limitation-card h3 { margin: 0 0 .5rem; font-size: .95rem; color: #b7770d; font-family: sans-serif; }
+  .limitation-card p { margin: 0; font-size: .88rem; color: #555; line-height: 1.5; }
+  .adapters { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1.5rem 0; }
+  .adapter-card { flex: 1; min-width: 220px; border: 1px solid #d5d8dc; border-radius: 4px; padding: 1rem 1.25rem; }
+  .adapter-card h3 { margin: 0 0 .4rem; }
+  .adapter-card p { margin: 0 0 .75rem; font-size: .9rem; color: #555; }
+  .adapter-card a { font-family: sans-serif; font-size: .9rem; }
+</style>
+
+<div class="hero">
+  <h1>PPA Archive — Static Prototype</h1>
+  <p>A Hugo-generated static site using the same datasets as the Django/Solr version.<br>
+     Built to empirically explore the limitations of static site generation for digital archives.</p>
+  <a href="/works/">Browse All Works</a>
+</div>
+
+<div class="stats">
+  <div class="stat-card">
+    <div class="number">14,974</div>
+    <div class="label">Sci-Fi Books</div>
+  </div>
+  <div class="stat-card">
+    <div class="number">76</div>
+    <div class="label">Historic Cookbooks</div>
+  </div>
+  <div class="stat-card">
+    <div class="number">2</div>
+    <div class="label">Adapters</div>
+  </div>
+  <div class="stat-card">
+    <div class="number">15,050</div>
+    <div class="label">Total Works</div>
+  </div>
+</div>
+
+<h2>Collections</h2>
+<div class="adapters">
+  <div class="adapter-card">
+    <h3><span class="badge badge-scifi">scifi</span> Science Fiction Books</h3>
+    <p>14,974 books across 12 subgenres (aliens, cyberpunk, dystopia, robots…) with Goodreads ratings and genre tags.</p>
+    <a href="/works/scifi/">Browse Sci-Fi &rarr;</a>
+  </div>
+  <div class="adapter-card">
+    <h3><span class="badge badge-cookbook">cookbook</span> Historic American Cookbooks</h3>
+    <p>76 influential American cookbooks from the late 18th to early 20th century (Feeding America dataset).</p>
+    <a href="/works/cookbook/">Browse Cookbooks &rarr;</a>
+  </div>
+</div>
+
+<h2>Limitations Discovered</h2>
+<p style="font-family:sans-serif;font-size:.9rem;color:#555;">
+  These are the concrete limitations encountered while building this prototype.
+  See <a href="/static-site-limitations/">full analysis</a> for details.
+</p>
+<div class="limitation-grid">
+  <div class="limitation-card">
+    <h3>#1 — No dynamic faceted search</h3>
+    <p>Filter counts are static. Combining multiple filters requires pre-generating every combination — infeasible at 15k+ records.</p>
+  </div>
+  <div class="limitation-card">
+    <h3>#2 — Client-side search only</h3>
+    <p>Pagefind provides keyword search but lacks relevance ranking, phrase boosting, date-range histograms, and snippet highlighting from page content.</p>
+  </div>
+  <div class="limitation-card">
+    <h3>#3 — No search within a work</h3>
+    <p>Page-level full-text search (searching inside a single volume) requires Solr join queries. Impossible without a server.</p>
+  </div>
+  <div class="limitation-card">
+    <h3>#4 — No cluster/edition grouping</h3>
+    <p>Grouping reprints and editions requires database foreign keys and Solr collapse queries.</p>
+  </div>
+  <div class="limitation-card">
+    <h3>#5 — Adapter config is build-time only</h3>
+    <p>Adding a new adapter or changing field display requires editing Go templates and rebuilding. No YAML-driven runtime config.</p>
+  </div>
+  <div class="limitation-card">
+    <h3>#6 — No live content management</h3>
+    <p>Any metadata edit or new record requires a full rebuild and redeploy. No Wagtail CMS, no draft/publish workflow.</p>
+  </div>
+</div>
+{{ end }}
