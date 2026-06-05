@@ -29,6 +29,7 @@ django-import-export
 psycopg2-binary
 multiprocess
 django-split-settings
+django-waffle
 # needed for the 'generate_textcorpus' manage command
 orjsonl
 # corppa is not published on pypi, but install a tagged version
