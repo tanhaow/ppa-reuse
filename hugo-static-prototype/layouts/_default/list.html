@@ -1,0 +1,121 @@
+{{ define "head" }}
+<style>
+  .search-section { background: #f4f6f8; border: 1px solid #d5d8dc; border-radius: 4px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; }
+  .search-section h2 { margin: 0 0 .75rem; font-size: 1rem; font-family: sans-serif; color: #555; text-transform: uppercase; letter-spacing: .05em; }
+  .limitation-box { background: #fef9e7; border-left: 4px solid #f39c12; padding: .75rem 1rem; margin: .75rem 0; font-family: sans-serif; font-size: .88rem; }
+  .limitation-box strong { color: #b7770d; }
+  .filter-bar { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; font-family: sans-serif; font-size: .9rem; align-items: center; }
+  .filter-bar span { color: #666; }
+  .filter-bar a { padding: .25rem .65rem; border: 1px solid #aaa; border-radius: 3px; text-decoration: none; color: #333; }
+  .filter-bar a:hover, .filter-bar a.active { background: #1a5276; color: #fff; border-color: #1a5276; }
+  .results-meta { font-family: sans-serif; font-size: .9rem; color: #555; margin-bottom: .75rem; }
+  .work-list { list-style: none; padding: 0; margin: 0; }
+  .work-item { border-bottom: 1px solid #e0e0e0; padding: .85rem 0; }
+  .work-item:last-child { border-bottom: none; }
+  .work-title { font-size: 1.05rem; font-weight: bold; }
+  .work-meta { font-family: sans-serif; font-size: .85rem; color: #555; margin-top: .2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+  .work-desc { font-size: .9rem; color: #444; margin-top: .35rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .pagination { display: flex; gap: .4rem; margin-top: 1.5rem; font-family: sans-serif; flex-wrap: wrap; }
+  .pagination a, .pagination span { padding: .3rem .65rem; border: 1px solid #aaa; border-radius: 3px; text-decoration: none; color: #333; font-size: .9rem; }
+  .pagination .current { background: #1a5276; color: #fff; border-color: #1a5276; }
+  .stars { color: #f39c12; letter-spacing: -.05em; }
+</style>
+{{ end }}
+
+{{ define "main" }}
+<h1>Browse Archive</h1>
+
+<div class="limitation-box">
+  <strong>⚠ Static Site Limitation #1 — No dynamic filtering:</strong>
+  The filter links below navigate to pre-generated adapter-specific pages.
+  There are no live facet counts, no "0 results" hiding, and combining
+  multiple filters (e.g. adapter + genre + date range) requires
+  pre-generating every combination — which is infeasible at scale.
+  The Django/Solr version handles this with a single parameterised query.
+</div>
+
+<div class="limitation-box">
+  <strong>⚠ Static Site Limitation #2 — Client-side search only:</strong>
+  Search below uses <a href="https://pagefind.app/">Pagefind</a>, a static
+  full-text index built after <code>hugo build</code>. It lacks: relevance
+  ranking across metadata + page content, phrase boosting, highlighted
+  snippets from page text, date-range sliders with histograms, and
+  "search within a single work". The index must be rebuilt on every data change.
+</div>
+
+<div class="search-section">
+  <h2>Search</h2>
+  <div id="search-results"></div>
+</div>
+
+<div class="filter-bar">
+  <span>Filter by adapter:</span>
+  <a href="/works/" class="{{ if eq .RelPermalink "/works/" }}active{{ end }}">All ({{ len .Site.RegularPages }})</a>
+  <a href="/works/scifi/">Sci-Fi</a>
+  <a href="/works/cookbook/">Cookbook</a>
+</div>
+
+<p class="results-meta">
+  Showing {{ len .Paginator.Pages }} of {{ .Paginator.TotalNumberOfElements }} works
+  (page {{ .Paginator.PageNumber }} of {{ .Paginator.TotalPages }})
+</p>
+
+<ul class="work-list">
+  {{ range .Paginator.Pages }}
+  <li class="work-item">
+    <div class="work-title">
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <span class="badge badge-{{ .Params.adapter }}">{{ .Params.adapter }}</span>
+    </div>
+    <div class="work-meta">
+      {{ with .Params.author }}<span>{{ . }}</span>{{ end }}
+      {{ with .Params.pub_date }}{{ if gt . 0 }}<span>{{ . }}</span>{{ end }}{{ end }}
+      {{ if eq .Params.adapter "scifi" }}
+        {{ with .Params.rating }}{{ if gt . 0.0 }}
+          <span><span class="stars">★</span> {{ printf "%.2f" . }}</span>
+        {{ end }}{{ end }}
+        {{ with .Params.subgenre }}<span>{{ . }}</span>{{ end }}
+      {{ end }}
+      {{ if eq .Params.adapter "cookbook" }}
+        {{ with .Params.subjects }}{{ if . }}<span>{{ index . 0 }}</span>{{ end }}{{ end }}
+      {{ end }}
+    </div>
+    {{ if eq .Params.adapter "scifi" }}
+      {{ with .Params.description }}
+        <div class="work-desc">{{ . }}</div>
+      {{ end }}
+    {{ end }}
+  </li>
+  {{ end }}
+</ul>
+
+{{ $p := .Paginator }}
+{{ if gt $p.TotalPages 1 }}
+<nav class="pagination" aria-label="Pagination">
+  {{ if $p.HasPrev }}<a href="{{ $p.Prev.URL }}">&laquo; Prev</a>{{ end }}
+  {{ range $p.Pagers }}
+    {{ if eq . $p }}
+      <span class="current">{{ .PageNumber }}</span>
+    {{ else if le (math.Abs (sub .PageNumber $p.PageNumber)) 3 }}
+      <a href="{{ .URL }}">{{ .PageNumber }}</a>
+    {{ end }}
+  {{ end }}
+  {{ if $p.HasNext }}<a href="{{ $p.Next.URL }}">Next &raquo;</a>{{ end }}
+</nav>
+{{ end }}
+
+<link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+<script src="/pagefind/pagefind-ui.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    if (typeof PagefindUI !== 'undefined') {
+      new PagefindUI({ element: '#search-results', showImages: false, excerptLength: 20 });
+    } else {
+      document.getElementById('search-results').innerHTML =
+        '<p style="color:#888;font-family:sans-serif;font-size:.9rem;">' +
+        'Search index not built. Run: <code>npx pagefind --site public</code> after <code>hugo build</code>.' +
+        '</p>';
+    }
+  });
+</script>
+{{ end }}

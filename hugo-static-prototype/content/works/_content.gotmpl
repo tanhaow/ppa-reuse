@@ -1,0 +1,59 @@
+{{/* Content adapter: reads scifi_works.json and cookbook_works.json, creates one page per work */}}
+
+{{/* --- Scifi works --- */}}
+{{ with resources.Get "data/scifi_works.json" }}
+  {{ with . | transform.Unmarshal }}
+    {{ range . }}
+      {{ $params := dict
+        "adapter"      .adapter
+        "author"       .author
+        "subgenre"     .subgenre
+        "genres"       .genres
+        "rating"       .rating
+        "rating_votes" .rating_votes
+        "description"  .description
+        "pub_date"     .pub_date
+        "source_url"   .source_url
+        "language"     .language
+      }}
+      {{ $page := dict
+        "kind"    "page"
+        "path"    .slug
+        "title"   .title
+        "params"  $params
+        "adapters" (slice .adapter)
+        "genres"   .genres
+      }}
+      {{ $.AddPage $page }}
+    {{ end }}
+  {{ end }}
+{{ else }}
+  {{ errorf "Could not load data/scifi_works.json — run scripts/export_data.py first" }}
+{{ end }}
+
+{{/* --- Cookbook works --- */}}
+{{ with resources.Get "data/cookbook_works.json" }}
+  {{ with . | transform.Unmarshal }}
+    {{ range . }}
+      {{ $params := dict
+        "adapter"      .adapter
+        "author"       .author
+        "subtitle"     .subtitle
+        "subjects"     .subjects
+        "pub_date"     .pub_date
+        "pub_info"     .pub_info
+        "control_num"  .control_num
+      }}
+      {{ $page := dict
+        "kind"    "page"
+        "path"    .slug
+        "title"   .title
+        "params"  $params
+        "adapters" (slice .adapter)
+      }}
+      {{ $.AddPage $page }}
+    {{ end }}
+  {{ end }}
+{{ else }}
+  {{ errorf "Could not load data/cookbook_works.json — run scripts/export_data.py first" }}
+{{ end }}
