@@ -9,36 +9,38 @@ test.describe('About nav keyboard navigation', () => {
         await page.goto('/')
     })
 
+    // Scope to #main-nav — the same controller is also rendered in #mobile-nav,
+    // which causes strict-mode violations if we don't narrow the locator.
     test('focusing the About trigger shows the dropdown', async ({ page }) => {
-        const trigger = page.locator('[data-about-nav-target="text"]')
+        const trigger = page.locator('#main-nav [data-about-nav-target="text"]')
         await trigger.focus()
-        const nav = page.locator('[data-controller="about-nav"]')
+        const nav = page.locator('#main-nav [data-controller="about-nav"]')
         await expect(nav).toHaveClass(/hovered/)
     })
 
     test('blurring the About trigger hides the dropdown', async ({ page }) => {
-        const trigger = page.locator('[data-about-nav-target="text"]')
+        const trigger = page.locator('#main-nav [data-about-nav-target="text"]')
         await trigger.focus()
         await trigger.blur()
-        const nav = page.locator('[data-controller="about-nav"]')
+        const nav = page.locator('#main-nav [data-controller="about-nav"]')
         await expect(nav).not.toHaveClass(/hovered/)
     })
 
     test('ArrowDown from trigger focuses the first menu link', async ({ page }) => {
-        const trigger = page.locator('[data-about-nav-target="text"]')
+        const trigger = page.locator('#main-nav [data-about-nav-target="text"]')
         await trigger.focus()
         await page.keyboard.press('ArrowDown')
 
-        const firstLink = page.locator('[data-controller="about-nav"] .menu .item a').first()
+        const firstLink = page.locator('#main-nav [data-controller="about-nav"] .menu .item a').first()
         await expect(firstLink).toBeFocused()
     })
 
     test('ArrowDown from first menu link focuses the second link', async ({ page }) => {
-        const trigger = page.locator('[data-about-nav-target="text"]')
+        const trigger = page.locator('#main-nav [data-about-nav-target="text"]')
         await trigger.focus()
         await page.keyboard.press('ArrowDown') // to first link
 
-        const links = page.locator('[data-controller="about-nav"] .menu .item a')
+        const links = page.locator('#main-nav [data-controller="about-nav"] .menu .item a')
         const linkCount = await links.count()
         if (linkCount < 2) test.skip()
 
@@ -47,7 +49,7 @@ test.describe('About nav keyboard navigation', () => {
     })
 
     test('ArrowUp from first menu link returns focus to trigger', async ({ page }) => {
-        const trigger = page.locator('[data-about-nav-target="text"]')
+        const trigger = page.locator('#main-nav [data-about-nav-target="text"]')
         await trigger.focus()
         await page.keyboard.press('ArrowDown') // to first link
         await page.keyboard.press('ArrowUp')   // back to trigger
