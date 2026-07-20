@@ -1,0 +1,110 @@
+<!DOCTYPE TEI.2 PUBLIC "partly an SGML EAD" "http://www.lib.virginia.edu/paj/bin/dtd/tei.dtd">
+<TEI.2>
+<teiHeader>
+<fileDesc>
+<titleStmt>
+<title>The art of poetry: written in French by the Sieur de Boileau.</title>
+<author>Boileau Despr&#233;aux, Nicolas, 1636-1711.</author>
+</titleStmt>
+<publicationStmt>
+<publisher>Text Creation Partnership</publisher>
+<pubPlace>Ann Arbor, MI ; Oxford (UK)</pubPlace>
+<date>2003-01</date>
+<idno type="TCP">A25820</idno>
+<idno type="STC">Wing B3468</idno>
+<availability>
+<p>This keyboarded and encoded edition of the work described above is co-owned
+by the institutions providing financial support to the Early English Books Online
+Text Creation Partnership.</p>
+</availability>
+</publicationStmt>
+<sourceDesc>
+<biblFull>
+<titleStmt>
+<title>The art of poetry</title>
+</titleStmt>
+<publicationStmt>
+<publisher>Printed for R. Bentley and S. Magnes</publisher>
+<pubPlace>London</pubPlace>
+<date>1683</date>
+</publicationStmt>
+</biblFull>
+</sourceDesc>
+</fileDesc>
+<encodingDesc>
+<projectDesc>
+<p>Created by converting TCP files to TEI P4 using tcp2tei.xsl.</p>
+</projectDesc>
+</encodingDesc>
+<profileDesc>
+<langUsage>
+<language id="eng">English</language>
+</langUsage>
+</profileDesc>
+</teiHeader>
+<EEBO>
+<TEXT>
+<FRONT>
+<TITLEPAGE>
+<PB REF="1" N="1"/>
+<DOCTITLE>
+<TITLEPART TYPE="main">THE ART OF POETRY.</TITLEPART>
+</DOCTITLE>
+<DOCIMPRINT>
+<PUBPLACE>London</PUBPLACE>:
+Printed for <NAME TYPE="person">R. Bentley</NAME> and <NAME TYPE="person">S. Magnes</NAME>,
+<DOCDATE>1683</DOCDATE>.
+</DOCIMPRINT>
+</TITLEPAGE>
+</FRONT>
+<BODY>
+<DIV1 TYPE="canto" N="1">
+<HEAD>CANTO I.</HEAD>
+<PB REF="2" N="2"/>
+<LG>
+<L>RAsly, without any judgment, Verse to Write,</L>
+<L>Is a bold Rashness that provokes despite;</L>
+<L>Yet now each Fool, puff'd up with self Conceit,</L>
+<L>Will needs attempt this difficult Feat.</L>
+</LG>
+<LG>
+<L>Before you write, learn from what Clime you are,</L>
+<L>What Nature gave you, and take care</L>
+<L>That you provoke not her indulgent Powers,</L>
+<L>Nor force the Soil to produce unwilling Flowers.</L>
+</LG>
+<PB REF="3" N="3"/>
+<LG>
+<L>Some are by Nature form'd for Comedy,</L>
+<L>And born to please with gay and gentle Wit;</L>
+<L>On them a Muse of Mirth is pleas'd to sit,</L>
+<L>And joyful Scenes flow easily from their Quill.</L>
+</LG>
+<LG>
+<L>Others can strike the loud and solemn String,</L>
+<L>And make the Skies with Lofty Numbers ring;</L>
+<L>These must not stoop to mean and humble Themes,</L>
+<L>Nor those attempt what higher Glory claims.</L>
+</LG>
+</DIV1>
+<DIV1 TYPE="canto" N="2">
+<HEAD>CANTO II.</HEAD>
+<PB REF="4" N="4"/>
+<LG>
+<L>Desire of Writing well spurs on the Mind,</L>
+<L>But often those who most desire, least find;</L>
+<L>For in the Verse there must be Art and Grace,</L>
+<L>To give each Word its just and proper Place.</L>
+</LG>
+<PB REF="5" N="5"/>
+<LG>
+<L>Happy the Poet on whose gentle Brow</L>
+<L>Apollo smiles, and deigns his gift bestow;</L>
+<L>Who steals into our Hearts by gentle Ways,</L>
+<L>And wins our Wonder while he earns our Praise.</L>
+</LG>
+</DIV1>
+</BODY>
+</TEXT>
+</EEBO>
+</TEI.2>

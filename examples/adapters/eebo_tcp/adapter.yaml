@@ -1,0 +1,38 @@
+name: eebo_tcp
+label: "EEBO-TCP"
+description: >
+  Early English Books Online – Text Creation Partnership.
+  Historical English texts from 1475–1700, fully encoded in TEI XML
+  and freely available from the Text Creation Partnership.
+
+supported_languages:
+  - eng
+
+field_map:
+  title: title
+  author: author
+  pub_date: pub_date
+  pub_place: pub_place
+  publisher: publisher
+
+display_fields:
+  list_view:
+    - field: pub_place
+      label: "Place"
+    - field: pub_date
+      label: "Date"
+  detail_view:
+    - field: pub_place
+      label: "Place of Publication"
+    - field: pub_date
+      label: "Date"
+    - field: author
+      label: "Author"
+
+facets:
+  range_fields:
+    - solr_field: pub_date
+      label: "Publication Date"
+      start: 1475
+      end: 1700
+      gap: 25

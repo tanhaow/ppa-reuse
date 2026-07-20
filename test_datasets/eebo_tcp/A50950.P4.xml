@@ -1,0 +1,113 @@
+<!DOCTYPE TEI.2 PUBLIC "partly an SGML EAD" "http://www.lib.virginia.edu/paj/bin/dtd/tei.dtd">
+<TEI.2>
+<teiHeader>
+<fileDesc>
+<titleStmt>
+<title>Paradise lost. A poem in twelve books. By John Milton.</title>
+<author>Milton, John, 1608-1674.</author>
+</titleStmt>
+<publicationStmt>
+<publisher>Text Creation Partnership</publisher>
+<pubPlace>Ann Arbor, MI ; Oxford (UK)</pubPlace>
+<date>2003-01</date>
+<idno type="TCP">A50950</idno>
+<idno type="STC">Wing M2152</idno>
+<availability>
+<p>This keyboarded and encoded edition of the work described above is co-owned
+by the institutions providing financial support to the Early English Books Online
+Text Creation Partnership.</p>
+</availability>
+</publicationStmt>
+<sourceDesc>
+<biblFull>
+<titleStmt>
+<title>Paradise lost. A poem in twelve books.</title>
+</titleStmt>
+<publicationStmt>
+<publisher>Printed by Miles Flesher for Jacob Tonson</publisher>
+<pubPlace>London</pubPlace>
+<date>1688</date>
+</publicationStmt>
+</biblFull>
+</sourceDesc>
+</fileDesc>
+<encodingDesc>
+<projectDesc>
+<p>Created by converting TCP files to TEI P4 using tcp2tei.xsl.</p>
+</projectDesc>
+</encodingDesc>
+<profileDesc>
+<langUsage>
+<language id="eng">English</language>
+</langUsage>
+</profileDesc>
+</teiHeader>
+<EEBO>
+<TEXT>
+<FRONT>
+<TITLEPAGE>
+<PB REF="1" N="1"/>
+<DOCTITLE>
+<TITLEPART TYPE="main">PARADISE LOST.</TITLEPART>
+<TITLEPART TYPE="sub">A POEM IN TWELVE BOOKS.</TITLEPART>
+</DOCTITLE>
+<BYLINE>By <DOCAUTHOR>John Milton</DOCAUTHOR>.</BYLINE>
+<DOCIMPRINT>
+<PUBPLACE>London</PUBPLACE>:
+Printed by <NAME TYPE="person">Miles Flesher</NAME> for <NAME TYPE="person">Jacob Tonson</NAME>,
+<DOCDATE>1688</DOCDATE>.
+</DOCIMPRINT>
+</TITLEPAGE>
+</FRONT>
+<BODY>
+<DIV1 TYPE="book" N="1">
+<HEAD>BOOK I.</HEAD>
+<PB REF="2" N="2"/>
+<LG>
+<L>OF Mans First Disobedience, and the Fruit</L>
+<L>Of that Forbidden Tree, whose mortal tast</L>
+<L>Brought Death into the World, and all our woe,</L>
+<L>With loss of <HI>Eden,</HI> till one greater Man</L>
+<L>Restore us, and regain the blissful Seat,</L>
+<L>Sing Heav'nly Muse.</L>
+</LG>
+<PB REF="3" N="3"/>
+<LG>
+<L>Say first, for Heav'n hides nothing from thy view</L>
+<L>Nor the deep Tract of Hell, say first what cause</L>
+<L>Mov'd our Grand Parents in that happy State,</L>
+<L>Favour'd of Heav'n so highly, to fall off</L>
+<L>From thir Creator, and transgress his Will</L>
+<L>For one restraint, Lords of the World besides?</L>
+</LG>
+<PB REF="4" N="4"/>
+<LG>
+<L>Who first seduc'd them to that foul revolt?</L>
+<L>Th' infernal Serpent; he it was, whose guile</L>
+<L>Stirr'd up with Envy and Revenge, deceiv'd</L>
+<L>The Mother of Mankind, what time his Pride</L>
+<L>Had cast him out from Heav'n.</L>
+</LG>
+</DIV1>
+<DIV1 TYPE="book" N="2">
+<HEAD>BOOK II.</HEAD>
+<PB REF="5" N="5"/>
+<LG>
+<L>High on a Throne of Royal State, which far</L>
+<L>Outshon the wealth of <HI>Ormus</HI> and of <HI>Ind,</HI></L>
+<L>Or where the gorgeous East with richest hand</L>
+<L>Showrs on her Kings Barbaric Pearl and Gold,</L>
+<L><HI>Satan</HI> exalted sat.</L>
+</LG>
+<PB REF="6" N="6"/>
+<LG>
+<L>Powers and Dominions, Deities of Heav'n,</L>
+<L>For since no deep within her gulf can hold</L>
+<L>Immortal vigor, though opprest and fall'n,</L>
+<L>I give not Heav'n for lost.</L>
+</LG>
+</DIV1>
+</BODY>
+</TEXT>
+</EEBO>
+</TEI.2>

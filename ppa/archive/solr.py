@@ -27,20 +27,18 @@ _LOW_BOOST_LANGS = {"ja", "ko", "ar", "zh"}
 
 
 def _build_language_qf():
-    """Build a keyword_qf string covering all adapter supported_languages.
+    """Build a keyword_qf string covering the active adapter's supported_languages.
 
-    Returns None if no adapters declare supported_languages.
+    Returns None if no active adapter declares supported_languages.
     """
     from ppa.adapters.loader import get_adapter
 
     supported = set()
-    adapters_dir = getattr(settings, "ADAPTERS_DIR", None)
-    if adapters_dir and os.path.exists(adapters_dir):
-        for item in Path(adapters_dir).iterdir():
-            if item.is_dir() and (item / "adapter.yaml").exists():
-                adapter = get_adapter(item.name)
-                if adapter and adapter.supported_languages:
-                    supported.update(adapter.supported_languages)
+    global_adapter_name = getattr(settings, "ARCHIVE_ADAPTER", None)
+    if global_adapter_name:
+        adapter = get_adapter(global_adapter_name)
+        if adapter and adapter.supported_languages:
+            supported.update(adapter.supported_languages)
 
     if not supported:
         return None
@@ -115,24 +113,16 @@ class ArchiveSearchQuerySet(AliasedSolrQuerySet):
         # Create instance copy of return_fields to avoid modifying class variable
         self.return_fields = self.return_fields.copy()
 
-        # Add fields from ALL configured adapters to return_fields
+        # Add fields from the active adapter only (ARCHIVE_ADAPTER setting).
+        # Including all adapters in ADAPTERS_DIR would pollute the fl parameter
+        # with fields from adapters not in use, causing Solr 400 errors when
+        # those fields don't exist in the active schema.
         try:
             from ppa.adapters.loader import get_adapter
 
-            adapters_dir = getattr(settings, "ADAPTERS_DIR", None)
-            adapter_names = set()
-
-            if adapters_dir and os.path.exists(adapters_dir):
-                for item in Path(adapters_dir).iterdir():
-                    if item.is_dir() and (item / "adapter.yaml").exists():
-                        adapter_names.add(item.name)
-
             global_adapter_name = getattr(settings, "ARCHIVE_ADAPTER", None)
             if global_adapter_name:
-                adapter_names.add(global_adapter_name)
-
-            for adapter_name in adapter_names:
-                adapter = get_adapter(adapter_name)
+                adapter = get_adapter(global_adapter_name)
                 if adapter and adapter.field_map:
                     for field_name in adapter.field_map.keys():
                         if field_name not in self.return_fields:
