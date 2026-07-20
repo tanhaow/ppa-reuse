@@ -640,8 +640,8 @@ class DigitizedWork(ModelIndexable, TrackChangesModel):
     @property
     def has_fulltext(self):
         """Checks if an item has full text (i.e., items from
-        HathiTrust, Gale, or EEBO-TCP)."""
-        return self.source in [self.HATHI, self.GALE, self.EEBO]
+        HathiTrust, Gale, EEBO-TCP, or Internet Archive)."""
+        return self.source in [self.HATHI, self.GALE, self.EEBO, self.INTERNET_ARCHIVE]
 
     @property
     def work_type(self):

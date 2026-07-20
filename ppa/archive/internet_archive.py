@@ -190,19 +190,25 @@ class InternetArchiveAPI:
     def _pages_from_djvu(self, identifier, filename):
         """Parse a DjVu XML file and yield per-page dicts.
 
-        DjVu XML structure (simplified)::
+        IA DjVu XML uses ``<OBJECT>`` elements (one per page) containing a
+        ``<PARAM name="PAGE" value="...">`` for the page id and a
+        ``<HIDDENTEXT>`` subtree of ``<WORD>`` elements for the OCR text::
 
             <DjVuXML>
               <BODY>
-                <PAGE number="1" ...>
-                  <WORD ...>text</WORD> ...
-                </PAGE>
+                <OBJECT usemap="item_0001.djvu" ...>
+                  <PARAM name="PAGE" value="item_0001.djvu"/>
+                  <HIDDENTEXT>
+                    <PAGECOLUMN><REGION><PARAGRAPH><LINE>
+                      <WORD>text</WORD> ...
+                    </LINE></PARAGRAPH></REGION></PAGECOLUMN>
+                  </HIDDENTEXT>
+                </OBJECT>
                 ...
               </BODY>
             </DjVuXML>
         """
         try:
-            # stdlib xml is fine here — we control the source (IA's own OCR)
             import xml.etree.ElementTree as ET  # noqa: PLC0415
 
             raw = self._download_text(identifier, filename)
@@ -211,13 +217,18 @@ class InternetArchiveAPI:
             logger.warning("Failed to parse DjVu XML for %s: %s", identifier, exc)
             return
 
-        for page_el in root.iter("PAGE"):
-            page_num = page_el.get("number", "")
-            words = " ".join(w.text or "" for w in page_el.iter("WORD") if w.text)
+        for i, obj_el in enumerate(root.iter("OBJECT"), 1):
+            param = obj_el.find("PARAM[@name='PAGE']")
+            # page id is the filename stem, e.g. "item_0001.djvu" → "item_0001"
+            if param is not None:
+                page_id = param.get("value", "").rsplit(".", 1)[0]
+            else:
+                page_id = str(i)
+            words = " ".join(w.text or "" for w in obj_el.iter("WORD") if w.text)
             yield {
-                "page_id": "p%s" % page_num,
+                "page_id": page_id,
                 "content": words.strip() or None,
-                "label": page_num or None,
+                "label": str(i),
             }
 
     def _pages_from_hocr(self, identifier, filename):

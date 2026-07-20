@@ -76,11 +76,12 @@ test.describe('Search within work (requires Solr)', () => {
     let detailUrl: string
 
     test.beforeAll(async ({ browser }) => {
+        // Navigate directly to a work we know has indexed pages.
+        // christmascarol00dick was imported via ia_import and has 170 pages indexed.
         const page = await browser.newPage()
-        await page.goto('/archive/')
-        const firstResult = page.locator('.results-list .item .detail').first()
-        const count = await firstResult.count()
-        detailUrl = count ? (await firstResult.getAttribute('href') ?? '/archive/') : '/archive/'
+        await page.goto('/archive/christmascarol00dick/')
+        const exists = await page.locator('h1').count()
+        detailUrl = exists ? '/archive/christmascarol00dick/' : '/archive/'
         await page.close()
     })
 
