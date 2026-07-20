@@ -1,0 +1,13 @@
+baseURL: http://localhost:1313/
+languageCode: en-us
+title: PPA Archive — Static Prototype
+
+taxonomies:
+  adapter: adapters
+  genre: genres
+
+pagination:
+  pagerSize: 50
+
+params:
+  description: "A static site prototype of the Princeton Prosody Archive, built with Hugo to explore the limitations of static site generation for digital archive platforms."

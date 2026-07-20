@@ -13,6 +13,9 @@ hugo-static-prototype/resources/
 hugo-static-prototype/.hugo_build.lock
 hugo-static-prototype/hugo_stats.json
 
+# Implementation reports (working notes, not part of the repo)
+MULTI_ADAPTER_IMPLEMENTATION_REPORT.md
+
 # Webpack files
 webpack-stats.json
 !ci/webpack-stats.json
