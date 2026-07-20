@@ -153,16 +153,28 @@ class TestInternetArchiveAPI(TestCase):
 
     def test_pages_from_djvu(self, mockrequests):
         api = self._make_api(mockrequests)
+        # Use actual IA DjVu XML structure: <OBJECT> with <PARAM name="PAGE">
+        # and <HIDDENTEXT> containing <WORD> elements
         djvu_xml = """<DjVuXML>
           <BODY>
-            <PAGE number="1">
-              <WORD>Hello</WORD>
-              <WORD>world</WORD>
-            </PAGE>
-            <PAGE number="2">
-              <WORD>Page</WORD>
-              <WORD>two</WORD>
-            </PAGE>
+            <OBJECT usemap="test_0001.djvu" width="100" height="100">
+              <PARAM name="PAGE" value="test_0001.djvu"/>
+              <HIDDENTEXT>
+                <PAGECOLUMN><REGION><PARAGRAPH><LINE>
+                  <WORD>Hello</WORD>
+                  <WORD>world</WORD>
+                </LINE></PARAGRAPH></REGION></PAGECOLUMN>
+              </HIDDENTEXT>
+            </OBJECT>
+            <OBJECT usemap="test_0002.djvu" width="100" height="100">
+              <PARAM name="PAGE" value="test_0002.djvu"/>
+              <HIDDENTEXT>
+                <PAGECOLUMN><REGION><PARAGRAPH><LINE>
+                  <WORD>Page</WORD>
+                  <WORD>two</WORD>
+                </LINE></PARAGRAPH></REGION></PAGECOLUMN>
+              </HIDDENTEXT>
+            </OBJECT>
           </BODY>
         </DjVuXML>"""
         mock_resp = Mock()
@@ -172,9 +184,10 @@ class TestInternetArchiveAPI(TestCase):
 
         pages = list(api._pages_from_djvu("test-id", "test_djvu.xml"))
         assert len(pages) == 2
-        assert pages[0]["page_id"] == "p1"
+        assert pages[0]["page_id"] == "test_0001"
         assert "Hello" in pages[0]["content"]
-        assert pages[1]["page_id"] == "p2"
+        assert pages[1]["page_id"] == "test_0002"
+        assert "Page" in pages[1]["content"]
 
     def test_pages_from_hocr(self, mockrequests):
         api = self._make_api(mockrequests)
